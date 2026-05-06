@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Historia — Portal Mesin Waktu IPTEK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style/style.css">
+</head>
+<body>
+
+<div id="cursor-trail"></div>
+<div id="noise-overlay"></div>
+
+<nav id="navbar"> 
+  <div class="nav-logo">
+    <span class="logo-bracket">[</span>Historia<span class="logo-bracket">]</span>
+  </div>
+  <div class="nav-links">
+    <a href="#hero" data-text="HOME">HOME</a>
+    <a href="#timeline" data-text="TIMELINE">TIMELINE</a>
+    <a href="#tokoh" data-text="TOKOH">TOKOH</a>
+    <a href="#dampak" data-text="DAMPAK">DAMPAK</a>
+    <a href="#quiz" data-text="QUIZ">QUIZ</a>
+    <a href="#stats" data-text="STATS">STATS</a>
+    <a href="#anggota" data-text="TIM">TIM</a>
+  </div>
+  <div class="nav-clock" id="nav-clock">00:00:00</div>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-orb orb-1"></div>
+  <div class="hero-orb orb-2"></div>
+  <div class="hero-orb orb-3"></div>
+  <div class="scanline"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">
+      <span class="tag-dot"></span>
+      PPLG X-4 WAJIBNGULIK
+    </div>
+    <h1 class="hero-title">
+      <span class="title-line line-1">MESIN</span>
+      <span class="title-line line-2">WAKTU</span>
+      <span class="title-line line-3">IPTEK</span>
+    </h1>
+    <div class="hero-cta-group">
+      <button class="btn-primary" onclick="document.getElementById('timeline').scrollIntoView({behavior:'smooth'})">
+        <span class="btn-icon">▶</span> MULAI EKSPLORASI
+      </button>
+      <button class="btn-ghost" onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})">
+        ⬡ UJI PENGETAHUAN
+      </button>
+    </div>
+    <div class="hero-stats-mini">
+      <div class="stat-mini"><span class="stat-num" data-target="5000">0</span><span>+ Tahun</span></div>
+      <div class="stat-mini"><span class="stat-num" data-target="12">0</span><span> Era</span></div>
+      <div class="stat-mini"><span class="stat-num" data-target="50±">0</span><span>+ Tokoh</span></div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="time-ring ring-outer">
+      <div class="ring-tick" style="--i:0"></div>
+      <div class="ring-tick" style="--i:1"></div>
+      <div class="ring-tick" style="--i:2"></div>
+      <div class="ring-tick" style="--i:3"></div>
+      <div class="ring-tick" style="--i:4"></div>
+      <div class="ring-tick" style="--i:5"></div>
+      <div class="ring-tick" style="--i:6"></div>
+      <div class="ring-tick" style="--i:7"></div>
+    </div>
+    <div class="time-ring ring-mid">
+      <div class="ring-dot"></div>
+    </div>
+    <div class="time-ring ring-inner">
+      <span class="ring-year" id="ring-year">2024</span>
+    </div>
+    <div class="time-particles" id="time-particles"></div>
+  </div>
+</section>
+
+<section id="timeline">
+  <div class="section-header">
+    <h2 class="section-title">LINIMASA <span class="accent">PERADABAN</span></h2>
+    <p class="section-desc">Jelajahi titik-titik kritis perkembangan IPTEK sepanjang sejarah</p>
+  </div>
+
+  <div class="timeline-controls">
+    <button class="era-btn active" data-era="all">SEMUA ERA</button>
+    <button class="era-btn" data-era="kuno">KUNO</button>
+    <button class="era-btn" data-era="pertengahan">PERTENGAHAN</button>
+    <button class="era-btn" data-era="modern">MODERN</button>
+    <button class="era-btn" data-era="kontemporer">KONTEMPORER</button>
+  </div>
+
+  <div class="timeline-wrapper">
+    <div class="timeline-axis"></div>
+    <div class="timeline-items" id="timeline-items"></div>
+  </div>
+</section>
+
+<section id="tokoh">
+  <div class="section-header">
+    <h2 class="section-title">ARSITEK <span class="accent">PERADABAN</span></h2>
+    <p class="section-desc">Para visioner yang mengubah jalannya sejarah IPTEK</p>
+  </div>
+
+  <div class="tokoh-search">
+    <div class="search-box">
+      <span class="search-icon">⌕</span>
+      <input type="text" id="tokoh-search" placeholder="CARI TOKOH..." />
+    </div>
+  </div>
+
+  <div class="tokoh-grid" id="tokoh-grid"></div>
+
+  <div id="tokoh-modal" class="modal-overlay">
+    <div class="modal-box">
+      <button class="modal-close" id="modal-close">✕</button>
+      <div class="modal-content" id="modal-content"></div>
+    </div>
+  </div>
+</section>
+
+<section id="dampak">
+  <div class="section-header">
+    <h2 class="section-title">DUALITAS <span class="accent">TEKNOLOGI</span></h2>
+    <p class="section-desc">Dua sisi mata uang dari kemajuan ilmu pengetahuan</p>
+  </div>
+
+  <div class="dampak-container">
+    <div class="dampak-side positif">
+      <div class="dampak-header">
+        <div class="dampak-icon">✦</div>
+        <h3>DAMPAK POSITIF</h3>
+        <div class="dampak-line"></div>
+      </div>
+      <div class="dampak-list" id="dampak-positif"></div>
+    </div>
+    <div class="dampak-divider">
+      <div class="divider-orb">⚡</div>
+    </div>
+    <div class="dampak-side negatif">
+      <div class="dampak-header">
+        <div class="dampak-icon">◈</div>
+        <h3>DAMPAK NEGATIF</h3>
+        <div class="dampak-line"></div>
+      </div>
+      <div class="dampak-list" id="dampak-negatif"></div>
+    </div>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="section-header">
+    <h2 class="section-title">PROTOKOL <span class="accent">PENGUJIAN</span></h2>
+    <p class="section-desc">Buktikan pengetahuanmu tentang sejarah IPTEK</p>
+  </div>
+
+  <div class="quiz-container">
+    <div class="quiz-hud">
+      <div class="hud-item">
+        <span class="hud-label">SOAL</span>
+        <span class="hud-value" id="q-current">1</span>/<span id="q-total">10</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">SKOR</span>
+        <span class="hud-value" id="q-score">0</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">WAKTU</span>
+        <span class="hud-value" id="q-timer">30</span>s
+      </div>
+    </div>
+
+    <div class="quiz-progress">
+      <div class="quiz-progress-bar" id="q-progress-bar"></div>
+    </div>
+
+    <div id="quiz-screen">
+      <div class="question-card" id="question-card">
+        <div class="q-num" id="q-num">Q.01</div>
+        <p class="q-text" id="q-text"></p>
+        <div class="q-options" id="q-options"></div>
+      </div>
+    </div>
+
+    <div id="quiz-result" class="hidden">
+      <div class="result-card">
+        <div class="result-rank" id="result-rank"></div>
+        <div class="result-score-big" id="result-score-big"></div>
+        <p class="result-msg" id="result-msg"></p>
+        <div class="result-breakdown" id="result-breakdown"></div>
+        <button class="btn-primary" id="quiz-restart">⟳ ULANGI QUIZ</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stats">
+  <div class="section-header">
+    <h2 class="section-title">DATA <span class="accent">PERADABAN</span></h2>
+    <p class="section-desc">Visualisasi pertumbuhan IPTEK dalam angka</p>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card big-card">
+      <div class="stat-card-label">PERTUMBUHAN INTERNET GLOBAL</div>
+      <div class="chart-bar-container" id="internet-chart"></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-label">PENGGUNA INTERNET (MILIAR)</div>
+      <div class="stat-big-num counter" data-target="5.4">0</div>
+      <div class="stat-sub">per 2024</div>
+      <div class="stat-ring-wrap">
+        <svg class="stat-ring" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(0,240,255,0.1)" stroke-width="8"/>
+          <circle cx="50" cy="50" r="40" fill="none" stroke="url(#ringGrad)" stroke-width="8"
+            stroke-dasharray="251" stroke-dashoffset="25" stroke-linecap="round"
+            transform="rotate(-90 50 50)" class="ring-progress"/>
+          <defs>
+            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#00f0ff"/>
+              <stop offset="100%" stop-color="#b200ff"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="ring-label">68%</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-label">PATEN TEKNOLOGI / TAHUN</div>
+      <div class="stat-big-num">3.4M+</div>
+      <div class="stat-sub">aplikasi global 2023</div>
+      <div class="mini-bars" id="mini-bars"></div>
+    </div>
+    <div class="stat-card wide-card">
+      <div class="stat-card-label">EVOLUSI KECEPATAN PROSESOR (MHz)</div>
+      <div class="chart-line-container" id="processor-chart"></div>
+    </div>
+  </div>
+</section>
+
+<section id="anggota">
+  <div class="section-header">
+    <h2 class="section-title">TIM <span class="accent">Historia</span></h2>
+    <p class="section-desc">Para penjelajah waktu di balik proyek ini</p>
+  </div>
+
+  <div class="team-grid">
+    <div class="team-card ketua">
+      <div class="team-card-glow"></div>
+      <div class="team-avatar">
+        <div class="avatar-hex">
+          <span class="avatar-initial">?</span>
+        </div>
+        <div class="avatar-ring"></div>
+      </div>
+      <div class="team-badge">KETUA</div>
+      <!-- ISI NAMA KETUA -->
+      <h3 class="team-name">?</h3>
+      <p class="team-role">-</p>
+      <div class="team-stats">
+        <span>⚡ Leader</span>
+        <span>◈ Visioner</span>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <div class="team-card-glow"></div>
+      <div class="team-avatar">
+        <div class="avatar-hex">
+          <span class="avatar-initial">C</span>
+        </div>
+        <div class="avatar-ring"></div>
+      </div>
+      <div class="team-badge">ANGGOTA</div>
+      <!-- ISI NAMA ANGGOTA 1 -->
+      <h3 class="team-name">Muhammad Chikal Nurjaman</h3>
+      <div class="team-stats">
+        <span>Researcher</span>
+        <span>Analyst</span>
+        <span>Front End</span>
+        <span>UI/UX</span>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <div class="team-card-glow"></div>
+      <div class="team-avatar">
+        <div class="avatar-hex">
+          <span class="avatar-initial">S</span>
+        </div>
+        <div class="avatar-ring"></div>
+      </div>
+      <div class="team-badge">ANGGOTA</div>
+      
+      <h3 class="team-name">Muhamad Salman Alfarizy</h3>
+      <div class="team-stats">
+        <span> Designer</span>
+        <span> Creative</span>
+        <span> UI/UX</span>
+        <span> Front-end</span>
+        <span> Researcher</span>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <div class="team-card-glow"></div>
+      <div class="team-avatar">
+        <div class="avatar-hex">
+          <span class="avatar-initial">S</span>
+        </div>
+        <div class="avatar-ring"></div>
+      </div>
+      <div class="team-badge">ANGGOTA</div>
+      
+      <h3 class="team-name">Syahrul Ramadhan</h3>
+      <div class="team-stats">
+        <span>Front-End</span>
+        <span>Backend</span>
+        <span>UI/UX</span>
+        <span>Researcher</span>
+        <span>visioner</span>
+      </div>
+    </div>
+</section>
+
+<section id="sumber">
+  <div class="section-header">
+    <h2 class="section-title">SUMBER <span class="accent">INFORMASI</span></h2>
+    <p class="section-desc">riset lebih lanjut</p>
+  </div>
+
+  <div class="sumber-container">
+    <div class="sumber-list">
+      <div class="sumber-item">
+        <h4>Buku & Literatur</h4>
+        <ul>
+          <li>Kuhn, T. S. (1962). The Structure of Scientific Revolutions</li>
+          <li>Diamond, J. (1997). Guns, Germs, and Steel: The Fates of Human Societies</li>
+          <li>Bryson, B. (2003). A Short History of Nearly Everything</li>
+        </ul>
+      </div>
+      <div class="sumber-item">
+        <h4>Situs Web & Database</h4>
+        <ul>
+          <li><a href="#">Wikipedia — History of Science and Technology</a></li>
+          <li><a href="#">Britannica Encyclopedia</a></li>
+          <li><a href="#">UNESCO — Science Heritage</a></li>
+          <li><a href="#">NASA — History Archives</a></li>
+        </ul>
+      </div>
+      <div class="sumber-item">
+        <h4>Jurnal & Publikasi Akademik</h4>
+        <ul>
+          <li>Journal of the History of Science & Technology</li>
+          <li>Nature — Scientific History Series</li>
+          <li>Science Magazine — Archives</li>
+        </ul>
+      </div>
+      <div class="sumber-item">
+        <h4>Museum & Lembaga Penelitian</h4>
+        <ul>
+          <li>Science Museum London</li>
+          <li>Smithsonian Institution</li>
+          <li>International Science Council</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="footer">
+  <div class="footer-grid-bg"></div>
+  <div class="footer-content">
+    <div class="footer-logo">
+      <span class="logo-bracket">[</span>Historia<span class="logo-bracket">]</span>
+    </div>
+    <div class="footer-nav">
+      <h4>NAVIGASI</h4>
+      <a href="#hero">Home</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#tokoh">Tokoh</a>
+      <a href="#dampak">Dampak</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#stats">Statistik</a>
+    </div>
+    <div class="footer-info">
+      <h4>TENTANG PROYEK</h4>
+      <p>Proyek ini dibuat sebagai tugas mata pelajaran Sejarah tentang Perkembangan IPTEK.</p>
+      <div class="footer-tags">
+        <span>#IPTEK</span>
+        <span>#Sejarah</span>
+        <span>#WajibNGULIK</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Historia PROJECT — All Rights Reserved</span>  
+    <span class="footer-signal">◉ PPLG X-4</span>
+  </div>
+</footer>
+
+<button id="back-to-top" title="Kembali ke atas">▲</button>
+
+<script src="js/app.js"></script>
+</body>
+</html>
